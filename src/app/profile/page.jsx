@@ -1,28 +1,26 @@
+
 "use client";
 
-import UpdateUserModal from "@/components/modals/UpdateUserModal";
 import { authClient } from "@/lib/auth-client";
 import { Avatar, Card } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-
 import { IoClose } from "react-icons/io5";
 
 const ProfilePage = () => {
   const { data: session, isPending } = authClient.useSession();
 
   const user = session?.user;
-
   const router = useRouter();
 
-  // redirect
+  // Redirect
   useEffect(() => {
     if (!isPending && !user) {
       router.push("/login");
     }
   }, [isPending, user, router]);
 
-  // loading
+  // Loading
   if (isPending) {
     return (
       <div className="flex justify-center items-center h-screen bg-gray-50">
@@ -33,21 +31,20 @@ const ProfilePage = () => {
     );
   }
 
-  // prevent flash
+  // Prevent flash
   if (!user) return null;
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center p-4">
-
       <Card className="relative w-full max-w-105 border border-gray-100 shadow-sm bg-white rounded-[2.5rem] p-10 overflow-visible">
 
         {/* Close Icon */}
-          <button
-            onClick={() => router.back()}
-            className="absolute top-5 right-5 p-2 rounded-full hover:bg-red-100 text-gray-400 hover:text-red-500 transition duration-200"
-          >
-            <IoClose size={24} />
-          </button>
+        <button
+          onClick={() => router.back()}
+          className="absolute top-5 right-5 p-2 rounded-full hover:bg-red-100 text-gray-400 hover:text-red-500 transition duration-200"
+        >
+          <IoClose size={24} />
+        </button>
 
         <div className="flex flex-col items-center">
 
@@ -69,7 +66,6 @@ const ProfilePage = () => {
 
           {/* User Info */}
           <div className="text-center mb-8">
-
             <h1 className="text-lg md:text-2xl font-bold text-gray-900 mb-1">
               {user?.name || "User"}
             </h1>
@@ -77,12 +73,6 @@ const ProfilePage = () => {
             <p className="text-gray-500 text-base">
               {user?.email}
             </p>
-
-          </div>
-
-          {/* Update Button */}
-          <div className="w-full flex justify-center">
-            <UpdateUserModal user={user} />
           </div>
 
         </div>
